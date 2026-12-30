@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩票中奖概率计算器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .calculator {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #0366d6;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+        }
+        input {
+            padding: 10px;
+            width: 120px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background: #0366d6;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background: #0255b3;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        .result h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        .result p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎰 彩票中奖概率计算器</h1>
+    <div class="calculator">
+        <h2>双色球概率计算</h2>
+        <label>红球总数 (1-33): <input type="number" id="redTotal" value="33" min="1" max="33"></label>
+        <label>红球抽取数: <input type="number" id="redPick" value="6" min="1" max="33"></label>
+        <label>蓝球总数 (1-16): <input type="number" id="blueTotal" value="16" min="1" max="16"></label>
+        <label>蓝球抽取数: <input type="number" id="bluePick" value="1" min="1" max="16"></label>
+        <button onclick="calculate()">计算概率</button>
+        <div id="result" class="result" style="display:none;"></div>
+    </div>
+    <script>
+        function factorial(n) {
+            if (n <= 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) result *= i;
+            return result;
+        }
+        function combination(n, k) {
+            if (k > n) return 0;
+            return factorial(n) / (factorial(k) * factorial(n - k));
+        }
+        function calculate() {
+            const redTotal = parseInt(document.getElementById("redTotal").value);
+            const redPick = parseInt(document.getElementById("redPick").value);
+            const blueTotal = parseInt(document.getElementById("blueTotal").value);
+            const bluePick = parseInt(document.getElementById("bluePick").value);
+            const redComb = combination(redTotal, redPick);
+            const blueComb = combination(blueTotal, bluePick);
+            const totalComb = redComb * blueComb;
+            const probability = 1 / totalComb;
+            const resultDiv = document.getElementById("result");
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "<h3>计算结果</h3><p>红球组合数: " + redComb.toLocaleString() + "</p><p>蓝球组合数: " + blueComb.toLocaleString() + "</p><p>总组合数: " + totalComb.toLocaleString() + "</p><p>中奖概率: 1 / " + totalComb.toLocaleString() + " ≈ " + probability.toExponential(6) + "</p><p>约 " + (1 / probability).toLocaleString() + " 分之一</p>";
+        }
+    </script>
+</body>
+</html>
